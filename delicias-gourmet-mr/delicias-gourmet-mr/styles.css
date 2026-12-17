@@ -1,0 +1,569 @@
+/* ==========================================================================
+   Delícias Gourmet MR — estilos
+   Paleta tirada do selo da marca. Para mudar cores, altere só as variáveis.
+   ========================================================================== */
+
+:root {
+  /* Cores da marca */
+  --cacau: #733A22;          /* marrom do selo: fundos fortes, botões */
+  --cacau-escuro: #3B1E11;   /* texto principal */
+  --cacau-medio: #6B4A39;    /* texto secundário */
+  --caramelo: #B85E17;       /* destaque (títulos grandes, detalhes) */
+  --baunilha: #F7EFE1;       /* fundo da página */
+  --papel: #EDE2CB;          /* superfícies (cartões, sacola) */
+  --papel-claro: #FBF6EC;    /* campos de formulário */
+  --linha: #D9C7A4;          /* bordas e divisórias */
+  --whatsapp: #1F7A4D;       /* botão do WhatsApp (verde escuro, legível) */
+  --alerta-fundo: #F6DFC4;
+  --erro: #9B2C1A;
+
+  /* Tipografia */
+  --fonte-titulo: "Young Serif", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala tipográfica (mobile → desktop) */
+  --t-pequeno: 0.875rem;
+  --t-base: 1rem;
+  --t-medio: 1.125rem;
+  --t-h3: 1.3rem;
+  --t-h2: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --t-h1: clamp(2.25rem, 1.5rem + 4vw, 4rem);
+
+  /* Espaços */
+  --gutter: 1rem;
+  --largura: 72rem;
+  --raio: 14px;
+  --raio-pequeno: 8px;
+
+  /* Tamanho do recorte "forminha" (bordas onduladas) */
+  --onda: 9px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--baunilha);
+  color: var(--cacau-escuro);
+  font-family: var(--fonte-texto);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 400; line-height: 1.12; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 2px; border-radius: 4px; }
+
+.pular {
+  position: absolute; left: -999px; top: 0.5rem;
+  background: var(--cacau); color: var(--baunilha); padding: 0.6rem 1rem; border-radius: var(--raio-pequeno); z-index: 100;
+}
+.pular:focus { left: 0.5rem; }
+
+.titulo-secao { font-size: var(--t-h2); color: var(--cacau); }
+
+/* --------------------------------------------------------------------------
+   Recorte "forminha": borda inferior ondulada, como as forminhas de papel
+   -------------------------------------------------------------------------- */
+.onda-baixo {
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--onda)) no-repeat,
+    radial-gradient(var(--onda) at 50% 0, #000 97%, #0000) bottom / calc(2 * var(--onda)) var(--onda) repeat-x;
+          mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--onda)) no-repeat,
+    radial-gradient(var(--onda) at 50% 0, #000 97%, #0000) bottom / calc(2 * var(--onda)) var(--onda) repeat-x;
+}
+
+/* --------------------------------------------------------------------------
+   Botões
+   -------------------------------------------------------------------------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 48px; padding: 0.75rem 1.35rem;
+  border-radius: 999px; border: 1.5px solid transparent;
+  font: 600 var(--t-base)/1.2 var(--fonte-texto);
+  text-decoration: none; cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.botao--primario { background: var(--cacau); color: var(--baunilha); }
+.botao--primario:hover { background: var(--cacau-escuro); }
+.botao--linha { border-color: var(--cacau); color: var(--cacau); background: transparent; }
+.botao--linha:hover { background: var(--papel); }
+.botao--whatsapp { width: 100%; background: var(--whatsapp); color: #fff; font-size: 1.05rem; min-height: 54px; }
+.botao--whatsapp:hover { background: #17603C; }
+
+/* --------------------------------------------------------------------------
+   Cabeçalho
+   -------------------------------------------------------------------------- */
+.topo {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--baunilha) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+}
+.topo__inner {
+  max-width: var(--largura); margin: 0 auto;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.6rem var(--gutter);
+}
+.marca { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-right: auto; min-width: 0; }
+.marca__selo { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+.marca__nome { font-family: var(--fonte-titulo); font-size: 1.15rem; color: var(--cacau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.menu { display: none; gap: 1.5rem; }
+.menu a { text-decoration: none; font-weight: 500; color: var(--cacau-medio); padding: 0.4rem 0; }
+.menu a:hover { color: var(--cacau); text-decoration: underline; text-underline-offset: 6px; }
+
+.botao-sacola {
+  position: relative; display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 44px; padding: 0.5rem 0.85rem;
+  border: 1.5px solid var(--cacau); border-radius: 999px;
+  background: transparent; color: var(--cacau);
+  font: 600 var(--t-pequeno) var(--fonte-texto); cursor: pointer;
+}
+.botao-sacola:hover { background: var(--papel); }
+.botao-sacola__texto { display: none; }
+.contador {
+  min-width: 1.4rem; height: 1.4rem; padding: 0 0.35rem;
+  display: inline-grid; place-items: center;
+  border-radius: 999px; background: var(--cacau); color: var(--baunilha);
+  font-size: 0.75rem; font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  max-width: var(--largura); margin: 0 auto;
+  padding: 2rem var(--gutter) 2.5rem;
+  display: grid; gap: 2rem;
+}
+.hero__local { color: var(--cacau-medio); font-weight: 500; margin-bottom: 0.9rem; }
+.hero h1 { font-size: var(--t-h1); color: var(--cacau); max-width: 14ch; }
+.hero__sub { margin-top: 1.1rem; font-size: var(--t-medio); color: var(--cacau-medio); max-width: 34rem; }
+.hero__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+.hero__foto { position: relative; margin: 0; }
+.hero__foto > img:first-child {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: var(--raio) var(--raio) 0 0;
+  --onda: 12px;
+}
+.hero__selo {
+  position: absolute; left: -0.25rem; bottom: -1.75rem;
+  width: clamp(110px, 30vw, 160px); height: auto;
+  border-radius: 50%;
+  border: 5px solid var(--baunilha);
+  transform: rotate(-8deg);
+}
+
+/* --------------------------------------------------------------------------
+   Como funciona (sequência real → lista numerada)
+   -------------------------------------------------------------------------- */
+.passos {
+  max-width: var(--largura); margin: 0 auto;
+  padding: 3rem var(--gutter) 1rem;
+}
+.passos__lista {
+  list-style: none; counter-reset: passo;
+  margin: 1.5rem 0 0; padding: 0;
+  display: grid; gap: 1.25rem;
+}
+.passos__lista li {
+  counter-increment: passo;
+  display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.9rem;
+}
+.passos__lista li::before {
+  content: counter(passo);
+  grid-row: span 2;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px dashed var(--caramelo); color: var(--caramelo);
+  font-family: var(--fonte-titulo); font-size: 1.15rem;
+}
+.passos__lista strong { font-size: var(--t-medio); color: var(--cacau); padding-top: 0.2rem; }
+.passos__lista span { color: var(--cacau-medio); }
+
+/* --------------------------------------------------------------------------
+   Cardápio
+   -------------------------------------------------------------------------- */
+.cardapio {
+  max-width: var(--largura); margin: 0 auto;
+  padding: 3rem var(--gutter) 3.5rem;
+  scroll-margin-top: 4rem;
+}
+.cardapio__cabeca { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; }
+.aviso-exemplo {
+  font-size: var(--t-pequeno); color: var(--cacau-medio);
+  border-left: 3px solid var(--caramelo); padding: 0.2rem 0 0.2rem 0.75rem;
+}
+
+.filtros {
+  display: flex; gap: 0.5rem; overflow-x: auto;
+  padding: 0.25rem 0.1rem 0.5rem; margin: 0 calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.filtros::-webkit-scrollbar { display: none; }
+.filtro {
+  flex-shrink: 0; min-height: 42px; padding: 0.5rem 1rem;
+  border-radius: 999px; border: 1.5px solid var(--linha);
+  background: transparent; color: var(--cacau-medio);
+  font: 600 var(--t-pequeno) var(--fonte-texto); cursor: pointer;
+}
+.filtro:hover { border-color: var(--cacau); color: var(--cacau); }
+.filtro[aria-pressed="true"] { background: var(--cacau); border-color: var(--cacau); color: var(--baunilha); }
+.filtros__descricao { color: var(--cacau-medio); margin: 0.5rem 0 1.5rem; min-height: 1.55em; }
+
+.vitrine {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1.75rem 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+}
+
+.doce {
+  display: flex;
+  flex-direction: column;
+  background: var(--papel-claro);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+
+  /* Sombra em tom cacau para sensação de cartão flutuante */
+  box-shadow:
+    0 10px 22px -8px rgba(59, 30, 17, 0.12),
+    0 4px 10px -4px rgba(59, 30, 17, 0.06);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+/* Elevação e zoom sutil no card ao passar o mouse */
+.doce:hover,
+.doce:focus-within {
+  transform: translateY(-8px) scale(1.015);
+  border-color: var(--caramelo);
+  box-shadow:
+    0 22px 34px -10px rgba(59, 30, 17, 0.22),
+    0 10px 16px -6px rgba(115, 58, 34, 0.12);
+  z-index: 2;
+}
+
+/* Container da mídia mantém o recorte ondulado fixo enquanto a foto dá zoom */
+.doce__midia {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--papel);
+}
+
+.doce__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Zoom interno na foto do doce */
+.doce:hover .doce__foto,
+.doce:focus-within .doce__foto {
+  transform: scale(1.09);
+}
+
+/* Tratamento especial para os sabores que usam ícones .svg */
+.doce__foto[src$=".svg"] {
+  object-fit: contain;
+  padding: 1.25rem;
+}
+
+.doce:hover .doce__foto[src$=".svg"] {
+  transform: scale(1.14) rotate(2deg);
+}
+
+/* Espaçamento interno ajustado para o novo card com borda e fundo */
+.doce__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 1.1rem 1.1rem;
+  flex: 1;
+}
+
+.doce__nome { font-size: var(--t-h3); color: var(--cacau); }
+.doce__descricao { color: var(--cacau-medio); font-size: 0.95rem; }
+.doce__info { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-size: var(--t-pequeno); color: var(--cacau-medio); }
+.doce__info span { white-space: nowrap; }
+
+.doce__rodape {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--linha);
+}
+.doce__preco { font-weight: 700; font-size: var(--t-medio); }
+.doce__preco small { font-weight: 500; color: var(--cacau-medio); font-size: var(--t-pequeno); }
+
+.doce__adicionar {
+  min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px;
+  border: 1.5px solid var(--cacau); background: var(--cacau); color: var(--baunilha);
+  font: 600 var(--t-pequeno) var(--fonte-texto); cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.doce__adicionar:hover { background: var(--cacau-escuro); }
+.doce__adicionar:active { transform: scale(0.96); }
+.doce__adicionar[data-na-sacola="true"] { background: transparent; color: var(--cacau); }
+
+/* --------------------------------------------------------------------------
+   Regras de encomenda (faixa cacau, topo ondulado)
+   -------------------------------------------------------------------------- */
+.regras {
+  position: relative;
+  background: var(--cacau); color: var(--papel);
+  padding: 3.5rem var(--gutter) 3.5rem;
+  scroll-margin-top: 3rem;
+}
+.regras::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 12px;
+  background: radial-gradient(12px at 50% 100%, var(--cacau) 97%, transparent) 0 0 / 24px 12px repeat-x;
+}
+.regras__inner { max-width: var(--largura); margin: 0 auto; }
+.regras .titulo-secao { color: var(--baunilha); }
+.regras__lista { margin: 2rem 0 0; display: grid; gap: 1px; background: color-mix(in srgb, var(--papel) 25%, transparent); border-radius: var(--raio); overflow: hidden; }
+.regra { background: var(--cacau); padding: 1.25rem 0.25rem; }
+.regra dt { font-family: var(--fonte-titulo); font-size: var(--t-h3); color: var(--baunilha); margin-bottom: 0.4rem; }
+.regra dd { margin: 0; max-width: 40rem; }
+.regra strong { color: var(--baunilha); }
+.regra--destaque {
+  background: var(--baunilha); color: var(--cacau-escuro);
+  padding: 1.5rem 1.25rem; border-radius: var(--raio); margin: 0.75rem 0;
+}
+.regra--destaque dt { color: var(--cacau); font-size: 1.5rem; }
+.regra--destaque strong { color: var(--cacau); }
+
+/* --------------------------------------------------------------------------
+   Galeria
+   -------------------------------------------------------------------------- */
+.galeria {
+  max-width: var(--largura); margin: 0 auto;
+  padding: 3.5rem var(--gutter) 3rem;
+  scroll-margin-top: 3rem;
+}
+.galeria__grade {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: grid; gap: 0.75rem; grid-template-columns: repeat(2, 1fr);
+}
+.galeria__grade figure { margin: 0; }
+.galeria__grade img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--raio-pequeno); }
+.galeria__grade figcaption { font-size: var(--t-pequeno); color: var(--cacau-medio); margin-top: 0.4rem; }
+
+/* --------------------------------------------------------------------------
+   Rodapé
+   -------------------------------------------------------------------------- */
+.rodape { border-top: 1px solid var(--linha); background: var(--papel); padding: 2.5rem var(--gutter) 6.5rem; }
+.rodape__inner { max-width: var(--largura); margin: 0 auto; display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.rodape__selo { width: 96px; height: 96px; border-radius: 50%; }
+.rodape__nome { font-family: var(--fonte-titulo); font-size: 1.4rem; color: var(--cacau); }
+.rodape__links { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.rodape__links a { font-weight: 600; color: var(--cacau); text-underline-offset: 4px; }
+
+/* --------------------------------------------------------------------------
+   Botão fixo da sacola (celular)
+   -------------------------------------------------------------------------- */
+.sacola-flutuante {
+  position: fixed; left: var(--gutter); right: var(--gutter); bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 56px; padding: 0.75rem 1.25rem;
+  border: 0; border-radius: 999px;
+  background: var(--cacau); color: var(--baunilha);
+  font: 600 var(--t-base) var(--fonte-texto); cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(59, 30, 17, 0.55);
+}
+.sacola-flutuante[hidden] { display: none; }
+.sacola-flutuante__total { font-weight: 700; white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Botão flutuante do WhatsApp (canto inferior direito)
+   -------------------------------------------------------------------------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: var(--gutter);
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 16;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow:
+    0 10px 24px -6px rgba(37, 211, 102, 0.5),
+    0 4px 12px rgba(59, 30, 17, 0.18);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s,
+    bottom 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.whatsapp-flutuante:hover {
+  background: #20BD5A;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:
+    0 14px 28px -6px rgba(32, 189, 90, 0.6),
+    0 6px 14px rgba(59, 30, 17, 0.22);
+}
+.whatsapp-flutuante:active {
+  transform: scale(0.96);
+}
+
+/* No celular, sobe o ícone do WhatsApp quando a barra da sacola estiver visível */
+@media (max-width: 55.99rem) {
+  .sacola-flutuante:not([hidden]) ~ .whatsapp-flutuante {
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.35rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sacola (dialog): tela cheia no celular, painel lateral no desktop
+   -------------------------------------------------------------------------- */
+.sacola {
+  margin: 0; padding: 0; border: 0;
+  width: 100%; max-width: 100%; height: 100%; max-height: 100%;
+  background: var(--baunilha); color: var(--cacau-escuro);
+}
+.sacola::backdrop { background: rgba(43, 22, 12, 0.5); }
+.sacola[open] { animation: sobe .28s ease-out; }
+@keyframes sobe { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.sacola__form { display: flex; flex-direction: column; height: 100%; }
+.sacola__topo {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem var(--gutter); border-bottom: 1px solid var(--linha);
+  position: sticky; top: 0; background: var(--baunilha); z-index: 1;
+}
+.sacola__topo h2 { font-size: 1.5rem; color: var(--cacau); }
+.fechar {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--cacau); cursor: pointer;
+}
+.fechar:hover { background: var(--papel); }
+.sacola__corpo { flex: 1; overflow-y: auto; padding: 1rem var(--gutter) 2rem; }
+
+.sacola__vazia { text-align: center; padding: 3rem 1rem; display: grid; gap: 0.5rem; justify-items: center; color: var(--cacau-medio); }
+.sacola__vazia p:first-child { font-family: var(--fonte-titulo); font-size: 1.35rem; color: var(--cacau); }
+.sacola__vazia .botao { margin-top: 1rem; }
+
+.sacola__itens { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: grid; grid-template-columns: 64px 1fr; gap: 0.25rem 0.85rem;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--linha);
+}
+.item__foto { width: 64px; height: 64px; object-fit: cover; border-radius: var(--raio-pequeno); grid-row: span 2; }
+.item__topo { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.item__nome { font-weight: 600; }
+.item__subtotal { font-weight: 700; white-space: nowrap; }
+.item__controles { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.item__meta { font-size: var(--t-pequeno); color: var(--cacau-medio); grid-column: 2; }
+
+.passo-qtd { display: inline-flex; align-items: center; border: 1.5px solid var(--linha); border-radius: 999px; background: var(--papel-claro); }
+.passo-qtd button {
+  width: 40px; height: 40px; border: 0; background: transparent; color: var(--cacau);
+  font-size: 1.25rem; line-height: 1; cursor: pointer; border-radius: 50%;
+}
+.passo-qtd button:disabled { color: var(--linha); cursor: not-allowed; }
+.passo-qtd output { min-width: 3.2rem; text-align: center; font-weight: 700; }
+.remover {
+  border: 0; background: none; color: var(--cacau-medio); text-decoration: underline; text-underline-offset: 3px;
+  font: 500 var(--t-pequeno) var(--fonte-texto); cursor: pointer; padding: 0.5rem 0.25rem; min-height: 40px;
+}
+.remover:hover { color: var(--erro); }
+
+.campo-grupo { border: 0; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.campo-grupo legend { font-family: var(--fonte-titulo); font-size: var(--t-h3); color: var(--cacau); margin-bottom: 0.75rem; padding: 0; }
+.campo { display: grid; gap: 0.35rem; }
+.campo > span { font-weight: 600; font-size: 0.95rem; }
+.campo small { color: var(--cacau-medio); font-size: var(--t-pequeno); }
+.campo input[type="text"], .campo input[type="date"], .campo textarea {
+  width: 100%; min-height: 48px; padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--linha); border-radius: var(--raio-pequeno);
+  background: var(--papel-claro); color: var(--cacau-escuro);
+  font: 400 1rem var(--fonte-texto);
+}
+.campo textarea { resize: vertical; min-height: 88px; }
+.campo input:focus, .campo textarea:focus { border-color: var(--cacau); outline: 2px solid color-mix(in srgb, var(--caramelo) 35%, transparent); outline-offset: 0; }
+.campo [aria-invalid="true"] { border-color: var(--erro); }
+.opcoes { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.opcao {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 44px; padding: 0.5rem 1rem; border: 1.5px solid var(--linha); border-radius: 999px;
+  background: var(--papel-claro); cursor: pointer; font-weight: 500;
+}
+.opcao:has(input:checked) { border-color: var(--cacau); background: var(--papel); }
+.opcao input { accent-color: var(--cacau); width: 1.05rem; height: 1.05rem; margin: 0; }
+
+.resumo { margin-top: 1.75rem; padding: 1.1rem 1.1rem; background: var(--papel); border-radius: var(--raio); display: grid; gap: 0.5rem; }
+.resumo__linha { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.resumo__linha strong { font-size: var(--t-medio); }
+.resumo__linha--sinal { padding-top: 0.5rem; border-top: 1px dashed var(--linha); }
+.resumo__linha--sinal strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.6rem; color: var(--cacau); }
+.resumo__nota { font-size: var(--t-pequeno); color: var(--cacau-medio); }
+.resumo__nota:empty { display: none; }
+
+.alerta-sinal {
+  margin: 1rem 0; padding: 1rem 1.1rem;
+  background: var(--alerta-fundo); border: 1.5px solid var(--caramelo); border-radius: var(--raio);
+  color: var(--cacau-escuro); font-size: 0.95rem;
+}
+.alerta-sinal strong { color: var(--cacau); }
+
+.erro { color: var(--erro); font-weight: 600; margin-bottom: 0.75rem; }
+
+/* --------------------------------------------------------------------------
+   Tablet e desktop
+   -------------------------------------------------------------------------- */
+@media (min-width: 40rem) {
+  :root { --gutter: 1.5rem; }
+  .botao-sacola__texto { display: inline; }
+  .galeria__grade { grid-template-columns: repeat(3, 1fr); }
+  .passos__lista { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 2rem; }
+}
+
+@media (min-width: 56rem) {
+  :root { --gutter: 2rem; }
+  .menu { display: flex; }
+  .hero { grid-template-columns: 1.15fr 1fr; align-items: center; padding-top: 3.5rem; padding-bottom: 4rem; gap: 3rem; }
+  .hero__foto { max-width: 27rem; justify-self: end; width: 100%; }
+  .hero__foto > img:first-child { aspect-ratio: 1 / 1.08; }
+  .doce__foto { aspect-ratio: 4 / 3; }
+  .hero__selo { left: -3rem; bottom: 2.5rem; }
+  .passos__lista { grid-template-columns: repeat(4, 1fr); }
+  .regras__lista { grid-template-columns: repeat(2, 1fr); gap: 0 3rem; background: none; }
+  .regra { padding: 1.25rem 0; border-top: 1px solid color-mix(in srgb, var(--papel) 30%, transparent); }
+  .regra--destaque { grid-column: 1 / -1; grid-row: 1; border-top: 0; padding: 1.75rem 2rem; margin: 0 0 1rem; }
+  .galeria__grade { grid-template-columns: repeat(4, 1fr); }
+  .rodape { padding-bottom: 2.5rem; }
+
+  /* No desktop a sacola vira painel lateral e o botão flutuante some */
+  .sacola-flutuante { display: none !important; }
+  .whatsapp-flutuante { right: 1.75rem; bottom: 1.75rem; width: 60px; height: 60px; }
+  .sacola {
+    margin: 0 0 0 auto; width: min(30rem, 100%); height: 100%;
+    border-left: 1px solid var(--linha);
+  }
+  .sacola[open] { animation: entra .28s ease-out; }
+  @keyframes entra { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
